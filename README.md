@@ -54,7 +54,7 @@ After training for 20 epochs, 1000 generated images were classified using a pret
 
 | Digit | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Count (out of 1000)** | 60 | 166 | 52 | 162 | 85 | 89 | 73 | 188 | 24 | 101 |
+| **Count (out of 1000)** | 34 | 211 | 110 | 107 | 65 | 89 | 55 | 98 | 101 | 130 |
 
 *Observations*: All 10 digits are covered, so no mode collapse occurred. The distribution isn't perfectly flat (digits 1 and 7 are generated most often, while digit 8 is generated the least), which is normal for vanilla GANs.
 
@@ -63,7 +63,7 @@ I intentionally induced mode collapse by tripling the Discriminator's learning r
 
 | Digit | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Count (out of 1000)** | 76 | 191 | 51 | 147 | 88 | 58 | 69 | 147 | 33 | 140 |
+| **Count (out of 1000)** | 75 | 148 | 48 | 88 | 96 | 57 | 52 | 105 | 161 | 170 |
 
 *Observations*: Visual quality completely broke down into noisy, repetitive lines. While the classifier still categorizes them due to noise, digits 2, 5, and 8 had very low representation and are visually indistinguishable.
 
@@ -115,8 +115,8 @@ The $\bar{\alpha}_t$ curve represents signal retention over timesteps $t \in [0,
 
 | Schedule | Loss at Epoch 10 | Visual Quality (1–5) | Notes |
 |---|---|---|---|
-| **Linear** | **0.0261** | 3.5 / 5.0 | Denoises digits successfully but suffers from random background noise and thinner lines. |
-| **Cosine** | **0.0443** | **4.5 / 5.0** | Produces thicker, cleaner digit contours with much lower background speckle. |
+| **Linear** | **0.0259** | 3.5 / 5.0 | Denoises digits successfully but suffers from random background noise and thinner lines. |
+| **Cosine** | **0.0438** | **4.5 / 5.0** | Produces thicker, cleaner digit contours with much lower background speckle. |
 
 *Why does cosine perform better?*
 In the linear schedule, $\bar{\alpha}_t$ drops too fast, so the model mostly trains on pure noise after $t=200$. The cosine schedule decays gradually (staying above 0.5 until $t=400$), keeping more structure in the intermediate steps for the network to learn.
